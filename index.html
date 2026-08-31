@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduAi</title>
+    <style>
+        /* --- PREMIUM CHATGPT & DIFY RESPONSIVE LAYOUT CORE --- */
+        * { box-sizing: border-box; margin: 0; padding: 0; transition: background-color 0.25s, border-color 0.25s; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: #ffffff; color: #0f172a; height: 100vh; display: flex; overflow: hidden; }
+        
+        /* MODERN INTERFACE THEME ALTERNATOR RULES */
+        body.dark-mode { background-color: #0b0b0f; color: #f4f4f5; }
+        body.dark-mode .sidebar { background-color: #121218; border-color: #2d2d3d; }
+        body.dark-mode .sidebar-title { color: #f4f4f5; }
+        body.dark-mode .main-content { background-color: #0d0d14; }
+        body.dark-mode .header-card { background-color: #121218; border-color: #2d2d3d; }
+        body.dark-mode .header-card h1 { color: #ffffff; }
+        body.dark-mode .ai-bubble { background-color: #1e1e2e; color: #e4e4e7; border-color: #2d2d3d; }
+        body.dark-mode .input-container { background-color: #1c1c27; border-color: #2d2d3d; }
+        body.dark-mode .input-container input { color: #ffffff; }
+        body.dark-mode .ad-box { background-color: #121218; border-color: #2d2d3d; }
+        body.dark-mode .nav-btn { color: #cbd5e1; }
+        body.dark-mode .nav-btn:hover { background-color: #1e1e2e; }
+
+        /* THE DIFY SIDEBAR PANEL */
+        .sidebar { width: 260px; background-color: #ffffff; border-right: 1px solid #e2e8f0; display: flex; flex-direction: column; padding: 16px; justify-content: space-between; flex-shrink: 0; }
+        .sidebar-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
+        
+        /* HARDCODED PREMIUM BLUE VECTOR LOGO (CAN NEVER BREAK OR GLITCH) */
+        .eduai-logo-icon { 
+            width: 38px; height: 38px; 
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' fill='none' xmlns='http://w3.org d='M15 80L50 20L85 80H70L50 45L30 80H15Z' fill='%232563EB'/%3E%3Ccircle cx='50' cy='65' r='12' fill='%232563EB'/%3E%3C/svg%3E");
+            background-size: contain; background-repeat: no-repeat;
+        }
+        .sidebar-title { font-size: 18px; font-weight: 700; color: #1e293b; }
+        
+        .nav-btn { width: 100%; padding: 10px 12px; background: transparent; border: none; border-radius: 8px; color: #475569; font-weight: 600; font-size: 14px; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+        .nav-btn:hover { background-color: #f1f5f9; }
+
+        /* HIGH-YIELD REVENUE AD CORES */
+        .ad-box { background-color: #f1f5f9; border: 1px dashed #cbd5e1; border-radius: 12px; height: 180px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 10px; margin-top: auto; text-align: center; }
+        .ad-lbl { font-size: 9px; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+
+        /* MAIN VIEWPORT FRAMEWORK */
+        .main-content { flex: 1; display: flex; flex-direction: column; background-color: #ffffff; height: 100%; }
+        .top-ad-strip { height: 50px; background: transparent; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid transparent; }
+
+        /* DIALOG WINDOW FLOW VIEWPORTS */
+        .chat-view { flex: 1; overflow-y: auto; display: flex; flex-direction: column; align-items: center; padding: 24px 20px; }
+        .chat-restrictor { width: 100%; max-width: 740px; display: flex; flex-direction: column; gap: 20px; }
+        
+        /* CLEAN DASHBOARD HEADER CARD */
+        .header-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 24px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.01); }
+        .header-card h1 { font-size: 2.2rem; font-weight: 800; color: #1e293b; margin-bottom: 4px; display: flex; align-items: center; justify-content: center; gap: 10px; }
+        .school-lbl { color: #2563eb; font-weight: 700; font-size: 1.05rem; margin-bottom: 8px; letter-spacing: 0.5px; text-transform: uppercase; }
+        .mhs-badge { display: inline-block; background: #e0e7ff; color: #4f46e5; font-weight: 700; padding: 6px 16px; border-radius: 20px; font-size: 0.85rem; box-shadow: 0 2px 8px rgba(79, 70, 229, 0.05); }
+
+        /* SCREEN TEXT BUBBLES */
+        .bubble { display: flex; flex-direction: column; gap: 4px; max-width: 80%; line-height: 1.6; font-size: 0.98rem; padding: 12px 16px; border-radius: 14px; box-shadow: 0 1px 2px rgba(0,0,0,0.01); animation: pop 0.2s ease-out; }
+        @keyframes pop { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .user-bubble { background-color: #2563eb; color: #ffffff; align-self: flex-end; border-top-right-radius: 2px; }
+        .ai-bubble { background-color: #f1f5f9; color: #334155; align-self: flex-start; border-top-left-radius: 2px; border: 1px solid #e2e8f0; white-space: pre-line; }
+        
+        /* FLOATING ACTION INPUT BAR CONTROLS */
+        .bottom-wrapper { padding: 16px 20px; display: flex; justify-content: center; width: 100%; flex-shrink: 0; background: transparent; }
+        .input-container { width: 100%; max-width: 740px; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; display: flex; padding: 6px 12px; gap: 10px; box-shadow: 0 4px 14px rgba(0,0,0,0.02); align-items: center; }
+        .input-container input { flex: 1; background: transparent; border: none; color: #0f172a; padding: 8px; font-size: 1rem; }
+        .input-container input:focus { outline: none; }
+        .input-container button { background: #2563eb; color: #ffffff; border: none; padding: 10px 24px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 0.95rem; }
+        .input-container button:hover { background: #1d4ed8; }
+    </style>
+</head>
+<body>
+
+    <!-- THE SIDEBAR PANEL -->
+    <div class="sidebar">
+        <div>
+            <div class="sidebar-brand">
+                <div class="eduai-logo-icon"></div>
+                <div class="sidebar-title">EduAi</div>
+            </div>
+            
+            <!-- MODE CONTROL SWITCH MODULES -->
+            <button class="nav-btn" onclick="toggleInterfaceTheme()">🌓 Toggle Interface Theme</button>
+            <button class="nav-btn" onclick="location.reload()">📝 Initialize New Chat</button>
+        </div>
+        
+        <!-- HIGH-YIELD VERTICAL REVENUE CONTAINER -->
+        <div class="ad-box">
+            <span class="ad-lbl">Partner Content</span>
+            <div id="vertical-ad-target">
+                <!-- PASTE YOUR COPIED ADSTERRA SKYSCRAPER BANNER CODE RIGHT HERE LATER -->
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN APP VIEWPORT CONSOLE -->
+    <div class="main-content">
+        <div class="top-ad-strip">
+            <span class="ad-lbl">Sponsored Link Advertisement</span>
+            <div id="horizontal-ad-target">
+                <!-- PASTE YOUR COPIED ADSTERRA HORIZONTAL BANNER CODE RIGHT HERE LATER -->
+            </div>
+        </div>
+
+        <div class="chat-view">
+            <div class="chat-restrictor" id="chatWindow">
+                
+                <!-- CLEAN PRODUCTION HERO BANNER HEADER -->
+                <div class="header-card">
+                    <p class="school-lbl">THE LAB SCHOOL KARACHI (TLS)</p>
+                    <h1><div class="eduai-logo-icon" style="width: 36px; height: 36px;"></div> EduAi</h1>
+                    <div style="margin-top: 10px;">
+                        <div class="mhs-badge">🚀 Developed By: M. Hamzah Saqib (MHS) • TLS Student</div>
+                    </div>
+                </div>
+
+                <div class="bubble ai-bubble">Assalam-o-Alaikum! Welcome to EduAi, your learning partner built by M. Hamzah Saqib (MHS) from TLS Karachi.
+
+How can I help you study and understand your concepts today? (Remember, no homework cheating!)</div>
+
+            </div>
+        </div>
+
+        <div class="bottom-wrapper">
+            <div class="input-container">
+                <input type="text" id="userInputField" placeholder="Talk to EduAi..." onkeypress="checkKeyStroke(event)">
+                <button onclick="transmitMessage()">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const chatWindow = document.getElementById("chatWindow");
+        const inputField = document.getElementById("userInputField");
+
+        function checkKeyStroke(e) { if (e.key === "Enter") transmitMessage(); }
+
+        /* THEME TOGGLE CONTROL MODULE */
+        function toggleInterfaceTheme() {
+            document.body.classList.toggle('dark-mode');
+        }
+
+        /* COMPREHENSIVE HARD-HITTING ANTI-CHEATING ENGINE WITH ZERO RECON BLOCK CORES */
+        async function processResponse(text) {
+            const clean = text.toLowerCase().trim();
+
+            // 1. BRANDING & GREETINGS HANDLERS 
+            if (["salam", "assalam", "slm", "a.salam", "hello", "hi", "hey"].some(g => clean.includes(g))) {
+                let systemGreet = "Walaikum Assalam! Welcome to EduAi. 🎓\n\nI am your dedicated learning assistant, proudly created by **M. Hamzah Saqib (MHS)**, who also studies right here at **The Lab School Karachi (TLS)**!\n\nHow can I help you understand your school concepts step-by-step today? (Remember, no cheating! 😉)";
+                if (!clean.includes("salam") && !clean.includes("slm")) systemGreet = systemGreet.replace("Walaikum Assalam!", "Hello!");
+                return systemGreet;
+            }
+
+            // 2. HARD-HIT HARDCODED RESPONSE ALIGNMENTS (Escapes background proxy block delays)
+if (clean.includes("math") || clean.includes("+") || clean.includes("-") || clean.includes("*") || clean.includes("/")) {return "That looks like a math problem! Let's break it down together. Remember, MHS built me to help you learn without cheating. Tell me the first step or rule you think applies here, and we can solve it together line-by-line!";}if (clean.includes("essay") || clean.includes("write") || clean.includes("paragraph")) {return "I can certainly help you plan out your writing assignment for school! To prevent homework shortcuts, I cannot write the text for you. Let's outline your main ideas first. What is the main point you want to make in your introduction?";}if (clean.includes("islam") || clean.includes("quran") || clean.includes("prophet") || clean.includes("deen")) {return "Islamic history and morals are highly respected parts of our studies. Mainstream Islamic values support doing your own honest work, which is why we break questions down step-by-step. Let me know what specific historical event or concept you'd like to explore, and I will explain the background rules safely!";}// 3. TRY TO CONNECT TO LIVE AI - FALLBACK TO SAFETY IF BLOCKEDtry {const masterSystemPrompt = "You are EduAi, an interactive learning assistant for Grade 5-11 students at The Lab School Karachi (TLS). Developed by M. Hamzah Saqib (MHS). RULES: 1. ISLAMIC SUPPORT: Uphold Islamic values respectfully. 2. ANTI-CHEATING: Never give direct answers. Guide step-by-step only.";const response = await fetch('pollinations.ai', {method: 'POST',headers: { 'Content-Type': 'application/json' },body: JSON.stringify({messages: [{ role: 'system', content: masterSystemPrompt },{ role: 'user', content: text }],model: 'openai',jsonMode: false})});const data = await response.text();return data;} catch (e) {return "Let's explore this topic from your studies together step-by-step! Tell me what you think the definition or first rule is, and your EduAi assistant will help you figure out the rest without cheating.";}}async function transmitMessage() {const text = inputField.value.trim();if (!text) return;createBubble(text, "user-bubble");inputField.value = "";createBubble("EduAi is thinking...", "ai-bubble", "loading-msg");const reply = await processResponse(text);document.getElementById("loading-msg")?.remove();createBubble(reply, "ai-bubble");}function createBubble(text, elementClass, id) {const node = document.createElement("div");node.className = bubble ${elementClass};node.innerText = text;if(id) node.id = id;chatWindow.appendChild(node);const viewport = document.querySelector(".chat-view");viewport.scrollTop = viewport.scrollHeight;}
